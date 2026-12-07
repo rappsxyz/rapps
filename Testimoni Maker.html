@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Testimoni Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Bangers&family=Comic+Neue:wght@700&family=VT323&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500;700&family=Permanent+Marker&family=Righteous&family=Audiowide&family=Orbitron:wght@700&family=Pacifico&family=Lobster&family=Playfair+Display:wght@700&family=Anton&family=Fredoka:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--f);transition:background .4s;position:relative;overflow-x:hidden}
+/* ===== THEMES ===== */
+[data-theme=liquid]{--bg:#0a0e2e;--ink:#fff;--f:'Outfit',sans-serif;--h:'Outfit',sans-serif;--panel:rgba(255,255,255,.1);--bd:1px solid rgba(255,255,255,.28);--r:26px;--sh:0 20px 60px rgba(0,0,0,.45);--acc:#00e5ff;--acc2:#b517ff;--field:rgba(255,255,255,.1);--btn:linear-gradient(135deg,#00e5ff,#b517ff);--btnc:#fff}
+[data-theme=manga]{--bg:#fff;--ink:#000;--f:'Comic Neue',cursive;--h:'Bangers',cursive;--panel:#fff;--bd:4px solid #000;--r:6px;--sh:8px 8px 0 #000;--acc:#ff2d55;--acc2:#ffd400;--field:#fff;--btn:#ff2d55;--btnc:#fff}
+[data-theme=terminal]{--bg:#010803;--ink:#3dff7a;--f:'JetBrains Mono',monospace;--h:'VT323',monospace;--panel:#03130a;--bd:1px solid #3dff7a;--r:4px;--sh:0 0 24px rgba(61,255,122,.35);--acc:#3dff7a;--acc2:#00c853;--field:#000;--btn:#3dff7a;--btnc:#001b08}
+[data-theme=hand]{--bg:#fbf3dc;--ink:#2a2a2a;--f:'Caveat',cursive;--h:'Permanent Marker',cursive;--panel:#fffdf4;--bd:3px solid #2a2a2a;--r:255px 18px 225px 18px/18px 225px 18px 255px;--sh:6px 6px 0 rgba(42,42,42,.85);--acc:#ff7a59;--acc2:#4ecdc4;--field:#fff;--btn:#ff7a59;--btnc:#fff}
+/* backgrounds */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none}
+[data-theme=liquid]::before,[data-theme=liquid] body::before{}
+body[data-theme=liquid]::before{background:radial-gradient(circle at 20% 20%,#00e5ff88 0,transparent 35%),radial-gradient(circle at 80% 30%,#b517ff99 0,transparent 38%),radial-gradient(circle at 50% 90%,#ff2d9a88 0,transparent 40%);filter:blur(30px);animation:fl 12s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(1.25) translate(3%,-4%) rotate(8deg)}}
+body[data-theme=manga]::before{background:radial-gradient(#0003 1.5px,transparent 1.6px) 0 0/10px 10px,repeating-conic-gradient(from 0deg at 50% 0%,#0000 0 6deg,#0001 6deg 7deg)}
+body[data-theme=terminal]::before{background:repeating-linear-gradient(0deg,#0000 0 2px,#3dff7a12 2px 3px);animation:sc 8s linear infinite}
+@keyframes sc{to{background-position:0 60px}}
+body[data-theme=hand]::before{background:repeating-linear-gradient(#0000 0 31px,#6aa7d855 31px 32px);}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:22px 16px 60px}
+h1{font-family:var(--h);font-size:clamp(34px,8vw,54px);margin:6px 0 2px;letter-spacing:1px;text-align:center;line-height:1}
+[data-theme=liquid] h1{background:linear-gradient(90deg,#00e5ff,#fff,#ff6bd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=manga] h1{-webkit-text-stroke:2px #000;color:#ffd400;text-shadow:4px 4px 0 #000}
+[data-theme=terminal] h1{text-shadow:0 0 12px #3dff7a}
+[data-theme=terminal] h1::after{content:"_";animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.tag{text-align:center;opacity:.8;margin:0 0 20px;font-size:15px}
+[data-theme=hand] .tag{font-size:22px}
+.panel{background:var(--panel);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin-bottom:18px}
+[data-theme=liquid] .panel{backdrop-filter:blur(18px)}
+.panel h2{font-family:var(--h);font-size:24px;margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:400;letter-spacing:.5px}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.th{cursor:pointer;border:var(--bd);border-radius:12px;background:var(--field);color:var(--ink);font:inherit;padding:10px 2px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.2s}
+.th span{font-size:22px}
+.th.on{background:var(--acc);color:var(--btnc);transform:translateY(-3px) scale(1.04)}
+[data-theme=hand] .th{font-size:19px;border-radius:14px}
+label{display:block;font-weight:700;margin:12px 0 5px;font-size:14px}
+[data-theme=hand] label{font-size:21px}
+input[type=text],input[type=date],select,textarea{width:100%;padding:12px 14px;background:var(--field);color:var(--ink);border:var(--bd);border-radius:12px;font:inherit;font-size:16px;outline:none;color-scheme:dark}
+[data-theme=manga] input,[data-theme=manga] select,[data-theme=hand] input,[data-theme=hand] select{color-scheme:light}
+select option{background:#111;color:#fff}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px var(--acc)}
+textarea{resize:none;display:block}
+.up{display:flex;gap:14px;align-items:center}
+.ph{width:108px;aspect-ratio:9/16;flex:none;border:var(--bd);border-radius:14px;background:var(--field) center/cover;display:grid;place-items:center;font-size:34px;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.btn{cursor:pointer;border:var(--bd);background:var(--btn);color:var(--btnc);font-family:var(--h);font-size:22px;letter-spacing:.5px;padding:12px 20px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s;font-weight:400}
+[data-theme=terminal] .btn{font-size:24px}
+.btn:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.1)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--field);color:var(--ink)}
+.btn.big{width:100%;font-size:28px;padding:16px}
+[data-theme=liquid] .btn{box-shadow:0 8px 30px #b517ff66}
+[data-theme=manga] .btn{box-shadow:4px 4px 0 #000}
+.hint{font-size:12px;opacity:.7;margin-top:8px}
+.plats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl{cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border:var(--bd);border-radius:14px;background:var(--field);color:var(--ink);font:inherit;font-weight:700;font-size:15px}
+.pl svg.ic{width:30px;height:30px;flex:none}
+.pl.wa svg.ic{color:#25d366}.pl.tg svg.ic{color:#2aabee}
+.pl .nm{flex:1;text-align:left}
+.chk{width:26px;height:26px;border:var(--bd);border-radius:8px;display:grid;place-items:center;flex:none;background:transparent;color:transparent}
+.chk svg{width:16px;height:16px}
+.pl.on .chk,.pc.on .chk{background:var(--acc);color:var(--btnc)}
+.pl.on{box-shadow:0 0 0 2px var(--acc)}
+.hide{display:none!important}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.stars{color:#fbbf24;display:inline-flex;gap:1px;vertical-align:middle}
+/* ===== RESULT CARD ===== */
+.stage{display:flex;justify-content:center}
+.card{width:min(100%,400px);aspect-ratio:9/16;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--panel);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:14px}
+[data-theme=liquid] .card{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06)),#161a52;}
+.card .glow{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
+.card .g1{background:var(--acc);top:-80px;right:-60px}.card .g2{background:var(--acc2);bottom:-90px;left:-60px}
+[data-theme=manga] .glow,[data-theme=hand] .glow{display:none}
+[data-theme=manga] .card{background:#fff radial-gradient(#0002 1.5px,transparent 1.6px) 0 0/9px 9px}
+[data-theme=terminal] .card{background:#020d06}
+[data-theme=terminal] .card::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#3dff7a10 2px 3px);pointer-events:none}
+[data-theme=hand] .card{background:#fffdf4 repeating-linear-gradient(#0000 0 29px,#6aa7d844 29px 30px);transform:rotate(-1deg)}
+[data-theme=hand] .card::before{content:"";position:absolute;top:-6px;left:50%;width:110px;height:28px;margin-left:-55px;background:#ffd16688;transform:rotate(-3deg);border:1px dashed #0004}
+.chead{position:relative;z-index:1;text-align:center;margin-bottom:14px}
+.ttl{font-family:var(--h);font-size:clamp(36px,10vw,50px);line-height:1;display:block;letter-spacing:1px}
+[data-theme=liquid] .ttl{background:linear-gradient(90deg,#00e5ff,#fff,#ff8be6);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=manga] .ttl{color:#ff2d55;-webkit-text-stroke:2px #000;text-shadow:3px 3px 0 #000;transform:rotate(-2deg)}
+[data-theme=terminal] .ttl{text-shadow:0 0 10px #3dff7a}
+[data-theme=terminal] .ttl::before{content:"root@testi:~$ ";font-size:.6em}
+.sub{font-size:14px;opacity:.85;display:block;margin-top:4px;font-weight:700}
+[data-theme=hand] .sub{font-size:22px}
+.cbody{position:relative;z-index:1;display:flex;gap:14px;align-items:stretch;flex:1;min-height:0}
+.shot{position:relative;flex:0 1 auto;align-self:stretch;max-width:50%;min-width:36%;aspect-ratio:9/16;border:var(--bd);border-radius:16px;overflow:hidden;background:var(--field);display:grid;place-items:center;font-size:46px;box-shadow:0 10px 30px #0006}
+[data-theme=manga] .shot{box-shadow:5px 5px 0 #000;border-radius:4px}
+[data-theme=hand] .shot{border-radius:6px;transform:rotate(1.5deg);box-shadow:4px 4px 0 #2a2a2a}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot img{position:absolute;inset:0}
+.nx{position:relative;z-index:1;margin-top:10px;padding:8px 12px;border:var(--bd);border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--btnc)}
+.nt{font-family:var(--h);font-size:18px;letter-spacing:.5px;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.nr{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;line-height:1.55}
+.nr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr .i{width:17px;height:17px}
+[data-theme=hand] .nx{background:#ff7a59;color:#fff}[data-theme=hand] .nr{font-size:19px;line-height:1.3}[data-theme=hand] .nt{font-size:20px}
+[data-theme=manga] .nx{background:#000;color:#fff;border-radius:0;box-shadow:4px 4px 0 #ff2d55}
+[data-theme=terminal] .nx{background:#000;color:#3dff7a;border-style:dashed}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.row{border-left:4px solid var(--acc);padding:5px 10px;background:rgba(127,127,127,.12);border-radius:0 10px 10px 0}
+.row small{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;opacity:.75}
+.row b{display:block;font-size:15px;word-break:break-word;line-height:1.25}
+[data-theme=hand] .row small{font-size:17px}[data-theme=hand] .row b{font-size:25px}
+[data-theme=manga] .row{background:#fff;border:2px solid #000;border-left:6px solid #ff2d55;border-radius:0}
+[data-theme=terminal] .row{background:#000;border:1px dashed #3dff7a77;border-left:4px solid #3dff7a}
+[data-theme=terminal] .row small::before{content:"> "}
+.pc{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;opacity:.45}
+.pc.on{opacity:1}
+.pc svg.ic{width:24px;height:24px;flex:none}.pc.wa svg.ic{color:#25d366}.pc.tg svg.ic{color:#2aabee}
+.pc .chk{width:22px;height:22px;margin-left:auto}
+.pcs{position:relative;z-index:1;display:flex;flex-direction:column;gap:5px;padding:6px 8px;border:var(--bd);border-radius:12px;background:rgba(127,127,127,.1)}
+.pcs>small{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.7}
+.stt{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:7px 14px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;border:2px solid #fff4}
+[data-theme=manga] .stt{border:3px solid #000;border-radius:0;transform:rotate(-3deg);font-family:var(--h);font-size:20px;box-shadow:3px 3px 0 #000}
+[data-theme=terminal] .stt{border-radius:2px;color:#000}
+[data-theme=hand] .stt{font-size:24px;border:3px solid #2a2a2a;transform:rotate(-2deg)}
+.s-ok{background:#16a34a}.s-pr{background:#2563eb}.s-pd{background:#d97706}.s-fl{background:#dc2626}
+.cfoot{position:relative;z-index:1;margin-top:14px;text-align:center;font-size:13px;font-weight:700;opacity:.85;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
+[data-theme=hand] .cfoot{font-size:20px}
+.qt{position:relative;z-index:1;margin-top:12px;padding:10px 12px 10px 40px;border:var(--bd);border-radius:14px;background:rgba(127,127,127,.12)}
+.qt>.i{position:absolute;left:11px;top:11px;width:20px;height:20px;color:var(--acc);stroke-width:2.4}
+.qt p{margin:0;font-weight:700;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qt .by{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;font-weight:700;gap:6px}
+.qt .by>span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+[data-theme=hand] .qt p{font-size:21px;line-height:1.1}[data-theme=hand] .qt .by{font-size:17px}
+[data-theme=manga] .qt{background:#ffd400;border-radius:0;box-shadow:4px 4px 0 #000;color:#000}
+[data-theme=terminal] .qt{background:#000;border-style:dashed}
+[data-theme=terminal] .qt p::before{content:"\""}[data-theme=terminal] .qt p::after{content:"\""}
+body[data-theme=hand] .card{padding:12px}
+body[data-theme=hand] .ttl{font-size:clamp(34px,9.5vw,44px)}
+body[data-theme=hand] .sub{font-size:17px;margin-top:2px}
+body[data-theme=hand] .info{gap:5px}
+body[data-theme=hand] .row{padding:2px 8px}
+body[data-theme=hand] .row small{font-size:14px;line-height:1.1}
+body[data-theme=hand] .row b{font-size:19px;line-height:1.05}
+body[data-theme=hand] .stt{font-size:17px;padding:3px 10px}
+body[data-theme=hand] .pcs{padding:4px 8px;gap:3px}
+body[data-theme=hand] .pcs>small{font-size:13px;line-height:1.1}
+body[data-theme=hand] .pc{font-size:16px;line-height:1.1}
+body[data-theme=hand] .pc svg.ic{width:20px;height:20px}
+body[data-theme=hand] .pc .chk{width:18px;height:18px}
+body[data-theme=hand] .qt{padding:6px 10px 6px 36px;margin-top:8px}
+body[data-theme=hand] .qt p{font-size:18px;line-height:1.05}
+body[data-theme=hand] .qt .by{font-size:15px;margin-top:3px}
+body[data-theme=hand] .nx{padding:6px 10px;margin-top:8px}
+body[data-theme=hand] .nt{font-size:17px;margin-bottom:1px}
+body[data-theme=hand] .nr{font-size:16px;line-height:1.2}
+body[data-theme=hand] .cfoot{font-size:15px;margin-top:8px}
+body[data-theme=liquid] .ttl{font-family:'Audiowide','Outfit',sans-serif;font-size:clamp(30px,9.5vw,42px);letter-spacing:2px;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 6px #fff,0 0 18px #00e5ff,0 0 38px #b517ff,0 3px 0 #5b2bff}
+body[data-theme=liquid] h1{font-family:'Audiowide','Outfit',sans-serif;letter-spacing:2px}
+body[data-theme=custom]{--bg:#101828;--panel:#1b2540;--ink:#fff;--f:'Outfit',sans-serif;--h:'Righteous',sans-serif;--bd:2px solid #fff;--r:20px;--sh:0 18px 50px rgba(0,0,0,.45);--acc:#ff5ec4;--acc2:#7c5cff;--field:rgba(127,127,127,.22);--btn:linear-gradient(135deg,#ff5ec4,#7c5cff);--btnc:#fff;--ov:0;background:var(--bgimg,none) center/cover fixed,var(--bg)}
+body[data-theme=custom] .card{background:linear-gradient(rgba(0,0,0,var(--ov)),rgba(0,0,0,var(--ov))),var(--cimg,none) center/cover,var(--panel)}
+body[data-theme=custom] .glow{display:none}
+body[data-theme=custom] h1,body[data-theme=custom] .ttl{text-shadow:0 0 16px var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=color]{width:100%;height:40px;padding:2px;border:var(--bd);border-radius:10px;background:var(--field);cursor:pointer}
+#cpanel{margin-top:6px}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.cg label{margin:0 0 3px;font-size:12px}
+.cb{display:flex;gap:8px}
+.btn.sm{font-size:16px;padding:8px 14px}
+.credit{position:relative;z-index:1;text-align:center;margin-top:28px;font-family:var(--h);font-size:20px;letter-spacing:1px;opacity:.85;display:flex;gap:8px;justify-content:center;align-items:center}
+.acts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+.acts .btn{flex:1 1 180px}
+.lock{text-align:center;font-size:13px;opacity:.75;margin-top:14px}
+@media(max-width:430px){.cbody{gap:10px}.shot{flex-basis:42%}.row b{font-size:15px}.card{padding:14px}.themes{gap:5px}.th{font-size:11px}}
+</style>
+</head>
+<body data-theme="liquid">
+<div class="wrap">
+
+<!-- ====== EDITOR ====== -->
+<section id="editor">
+  <h1>TESTIMONI MAKER</h1>
+  <p class="tag"><i data-i="zap"></i> Bikin bukti transaksi yang kece, tinggal screenshot &amp; post! <i data-i="zap"></i></p>
+
+  <div class="panel">
+    <h2><i data-i="palette"></i> Pilih Tema</h2>
+    <div class="themes" id="themes">
+      <button class="th on" data-t="liquid"><span><i data-i="drop"></i></span>Liquid</button>
+      <button class="th" data-t="manga"><span><i data-i="zap"></i></span>Manga</button>
+      <button class="th" data-t="terminal"><span><i data-i="term"></i></span>Terminal</button>
+      <button class="th" data-t="hand"><span><i data-i="pen"></i></span>Hand Drawn</button>
+      <button class="th" data-t="custom"><span><i data-i="sliders"></i></span>Custom</button>
+    </div>
+    <div id="cpanel" class="hide">
+      <div class="cg">
+        <div><label>Latar</label><input type="color" id="c_bg" value="#101828"></div>
+        <div><label>Kartu</label><input type="color" id="c_panel" value="#1b2540"></div>
+        <div><label>Teks</label><input type="color" id="c_ink" value="#ffffff"></div>
+        <div><label>Aksen 1</label><input type="color" id="c_a1" value="#ff5ec4"></div>
+        <div><label>Aksen 2</label><input type="color" id="c_a2" value="#7c5cff"></div>
+        <div><label>Border</label><input type="color" id="c_bdc" value="#ffffff"></div>
+      </div>
+      <label><i data-i="type"></i> Font Teks</label><select id="c_f"></select>
+      <label><i data-i="type"></i> Font Judul</label><select id="c_h"></select>
+      <label>Tebal Border</label><input type="range" id="c_bw" min="0" max="8" value="2">
+      <label>Lengkung Sudut</label><input type="range" id="c_r" min="0" max="40" value="20">
+      <label>Bayangan</label><select id="c_sh"><option value="soft">Lembut</option><option value="hard">Keras (retro)</option><option value="neon">Neon glow</option><option value="none">Tanpa bayangan</option></select>
+      <label><i data-i="image"></i> Gambar Latar Halaman</label>
+      <div class="cb"><button class="btn ghost sm" id="b_bg"><i data-i="upload"></i> Upload</button><button class="btn ghost sm" id="x_bg">Hapus</button></div><input type="file" id="f_bg" accept="image/*" hidden>
+      <label><i data-i="image"></i> Gambar Latar Kartu</label>
+      <div class="cb"><button class="btn ghost sm" id="b_ci"><i data-i="upload"></i> Upload</button><button class="btn ghost sm" id="x_ci">Hapus</button></div><input type="file" id="f_ci" accept="image/*" hidden>
+      <label>Gelapkan Gambar Kartu (biar teks jelas)</label><input type="range" id="c_ov" min="0" max="85" value="35">
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><i data-i="camera"></i> Foto Bukti Transaksi</h2>
+    <div class="up">
+      <div class="ph" id="ph"><i data-i="image"></i></div>
+      <div>
+        <input type="file" id="file" accept="image/*" hidden>
+        <button class="btn" id="pick"><i data-i="upload"></i> Upload / Ganti Foto</button>
+        <p class="hint">Rasio otomatis 9:16 (potret). Bisa diganti kapan saja.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><i data-i="note"></i> Detail Transaksi</h2>
+    <label><i data-i="tag"></i> Judul Testimoni</label>
+    <input type="text" id="judul" value="TESTIMONI" maxlength="24">
+    <label><i data-i="store"></i> Nama Toko / Admin (opsional)</label>
+    <input type="text" id="toko" placeholder="contoh: Store Kece Official">
+    <label><i data-i="bag"></i> Barang</label>
+    <input type="text" id="barang" placeholder="contoh: Diamond ML 500 DM">
+    <label><i data-i="dollar"></i> Nominal</label>
+    <input type="text" id="nominal" placeholder="contoh: 50000" inputmode="decimal">
+    <label><i data-i="cal"></i> Tanggal</label>
+    <input type="date" id="tanggal">
+    <label><i data-i="chart"></i> Status</label>
+    <select id="status">
+      <option value="ok">Sukses</option>
+      <option value="pr">Diproses</option>
+      <option value="pd">Pending</option>
+      <option value="fl">Gagal</option>
+    </select>
+  </div>
+
+  <div class="panel">
+    <h2><i data-i="pin"></i> Transaksi di Mana?</h2>
+    <div class="plats">
+      <button class="pl wa on" data-p="wa"><svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.4.7.7-2.3-.2-.3A8 8 0 0 1 12 4ZM9 7.5c-.3 0-.7.2-1 .6-.4.5-.7 1.2-.4 2.2.5 1.5 2.2 3.7 4.6 4.7 1.200.5 2 .6 2.700.4.600-.2 1.200-.8 1.300-1.400l-.1-.4-1.700-.8c-.2-.1-.4 0-.6.200l-.6.700c-.2.200-.4.200-.6.100-1-.4-1.900-1.300-2.400-2.300-.1-.2 0-.4.100-.5l.5-.6c.1-.2.100-.3 0-.5l-.7-1.700c-.1-.3-.3-.4-.5-.4Z"/></svg><span class="nm">WhatsApp</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></button>
+      <button class="pl tg" data-p="tg"><svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" d="M21.500 3.200 2.700 10.600c-1.300.5-1.200 1.200-.2 1.500l4.800 1.500 1.800 5.600c.2.600.4.800.9.800.4 0 .6-.2.800-.4l2.300-2.200 4.700 3.500c.9.500 1.500.2 1.700-.8L22.900 4.600c.3-1.200-.5-1.800-1.400-1.400ZM8.500 13.200l9.600-6c.5-.3.9-.1.5.2l-7.800 7-.3 3.200-2-4.400Z"/></svg><span class="nm">Telegram</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></button>
+    </div>
+    <p class="hint">Tap kotak ceklis untuk menandai tempat transaksi (boleh dua-duanya).</p>
+  </div>
+
+  <div class="panel">
+    <h2><i data-i="globe"></i> Bahasa &amp; Kata-kata</h2>
+    <label><i data-i="globe"></i> Bahasa Testimoni</label>
+    <select id="lang"><option value="id">Indonesia</option><option value="en">English</option><option value="zh">中文 (China)</option><option value="ms">Bahasa Melayu (Malaysia)</option><option value="ja">日本語 (Jepang)</option><option value="ko">한국어 (Korea)</option><option value="es">Español (Spanyol)</option></select>
+    <label><i data-i="user"></i> Nama Pembeli (opsional)</label>
+    <input type="text" id="buyer" placeholder="contoh: Budi / @budi99" maxlength="24">
+    <label><i data-i="star"></i> Rating</label>
+    <select id="rate"><option value="5">5 bintang</option><option value="4">4 bintang</option><option value="3">3 bintang</option><option value="2">2 bintang</option><option value="1">1 bintang</option></select>
+    <label><i data-i="quote"></i> Kata-kata Testimoni</label>
+    <textarea id="quote" rows="3" maxlength="110" placeholder="Kosongkan = kata-kata keren otomatis sesuai bahasa"></textarea>
+    <p class="hint">Bahasa mengubah label, status, tanggal, dan kata-kata otomatis di kartu testimoni.</p>
+  </div>
+
+  <div class="panel">
+    <h2><i data-i="cart"></i> Next Order (Kontak Admin)</h2>
+    <label><i data-i="wa"></i> WhatsApp</label>
+    <input type="text" id="cwa" placeholder="contoh: 0812-3456-7890" maxlength="24">
+    <label><i data-i="tg"></i> Telegram</label>
+    <input type="text" id="ctg" placeholder="contoh: @admin_kece" maxlength="28">
+    <label><i data-i="globe"></i> Website</label>
+    <input type="text" id="cweb" placeholder="contoh: www.tokokamu.com" maxlength="40">
+    <p class="hint">Kosongkan yang tidak dipakai. Kalau semua kosong, blok Next Order disembunyikan.</p>
+  </div>
+
+  <button class="btn big" id="go"><i data-i="rocket"></i> PREVIEW TESTIMONI</button>
+</section>
+
+<!-- ====== PREVIEW (read only) ====== -->
+<section id="result" class="hide">
+  <div class="stage"><div class="card" id="card"></div></div>
+  <p class="lock"><i data-i="lock"></i> Hasil ini terkunci. Untuk mengubah, kembali ke pengaturan awal.</p>
+  <div class="acts">
+    <button class="btn ghost" id="back"><i data-i="back"></i> Edit Lagi</button>
+    <button class="btn" id="save"><i data-i="download"></i> Simpan PNG</button>
+  </div>
+  <p class="hint" style="text-align:center">Atau langsung screenshot kartu di atas</p>
+</section>
+
+<footer class="credit"><i data-i="heart"></i> © Rappsxyz</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const P={zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9Z"/>',palette:'<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2H18a4 4 0 0 0 4-4c0-5-4.5-9.400-10-9.400Z"/>',drop:'<path d="M12 2.7 6.3 8.4a8 8 0 1 0 11.400 0Z"/>',term:'<path d="m4 17 6-6-6-6M12 19h8"/>',pen:'<path d="M12 20h9"/><path d="M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4Z"/>',note:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.100-3.100a2 2 0 0 0-2.800 0L6 21"/>',upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',tag:'<path d="M20.600 13.400 13.400 20.600a2 2 0 0 1-2.800 0L2 12V2h10l8.600 8.600a2 2 0 0 1 0 2.800Z"/><circle cx="7" cy="7" r="1"/>',store:'<path d="m3 9 1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',dollar:'<path d="M12 2v20M17 6H9.500a3.500 3.500 0 0 0 0 7h5a3.500 3.500 0 0 1 0 7H6"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',chart:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>',pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',rocket:'<path d="M4.500 16.500c-1.500 1.300-2 5-2 5s3.700-.5 5-2c.7-.8.7-2.100-.1-2.900a2.100 2.100 0 0 0-2.900-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.900A12.900 12.900 0 0 1 22 2c0 2.700-.8 7.500-6 11a22 22 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.600-1.100 5 0 5 0M12 15v5s3-.6 4-2c1.100-1.600 0-5 0-5"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',back:'<path d="m12 19-7-7 7-7M19 12H5"/>',check:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',x:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',hourglass:'<path d="M5 22h14M5 2h14M17 22v-4.200a2 2 0 0 0-.6-1.400L12 12l-4.400 4.400a2 2 0 0 0-.6 1.400V22M7 2v4.200a2 2 0 0 0 .6 1.400L12 12l4.400-4.400A2 2 0 0 0 17 6.200V2"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',star:'<path fill="currentColor" d="m12 2 3.100 6.300 6.900 1-5 4.900 1.200 6.900L12 17.800 5.800 21.100 7 14.200 2 9.300l6.900-1Z"/>',heart:'<path d="M20.800 4.600a5.500 5.500 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800l1 1.100L12 21.200l7.800-7.700 1-1.100a5.500 5.500 0 0 0 0-7.800Z"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
+const SV=ic('download')+' Simpan PNG';
+Object.assign(P,{quote:'<path d="M3 21c3 0 7-1 7-8V5H3v8h4c0 3-2 4-4 4ZM14 21c3 0 7-1 7-8V5h-7v8h4c0 3-2 4-4 4Z"/>',user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/>',hash:'<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',type:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',cart:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.600h9.700a2 2 0 0 0 2-1.600L23 6H6"/>',wa:'<path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.500 15.200L2 22l4.900-1.400A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.200 14.800l-.3-.2-2.400.7.7-2.300-.2-.3A8 8 0 0 1 12 4ZM9 7.500c-.3 0-.7.200-1 .6-.4.500-.7 1.200-.4 2.200.5 1.500 2.200 3.700 4.600 4.700 1.200.5 2 .6 2.700.4.600-.2 1.200-.8 1.300-1.400l-.1-.4-1.700-.8c-.2-.1-.4 0-.6.200l-.6.700c-.2.200-.4.200-.6.100-1-.4-1.900-1.300-2.400-2.300-.1-.2 0-.4.100-.5l.5-.6c.1-.2.100-.3 0-.5l-.7-1.700c-.1-.3-.3-.4-.5-.4Z"/>',tg:'<path fill="currentColor" stroke="none" d="M21.500 3.200 2.700 10.600c-1.300.5-1.200 1.200-.2 1.500l4.800 1.500 1.800 5.600c.2.600.4.800.9.800.4 0 .6-.2.8-.4l2.300-2.200 4.700 3.500c.9.500 1.500.2 1.700-.8L22.900 4.600c.3-1.200-.5-1.800-1.400-1.400ZM8.500 13.200l9.600-6c.5-.3.9-.1.5.2l-7.800 7-.3 3.200-2-4.400Z"/>'});
+$$('i[data-i]').forEach(e=>e.outerHTML=ic(e.dataset.i));
+const L={
+id:{lc:'id-ID',title:'TESTIMONI',item:'Barang',amt:'Nominal',date:'Tanggal',st:'Status',at:'Transaksi di',ver:'Terverifikasi',thx:'Makasih!',s:['Sukses','Diproses','Pending','Gagal'],q:['Amanah, cepat, dan terpercaya. Pasti langganan lagi!','Proses kilat, admin ramah. Recommended banget!','Transaksi aman, harga bersahabat. Gak nyesel!','Mantap jiwa! Barang langsung masuk, auto repeat order.']},
+en:{lc:'en-US',title:'TESTIMONIAL',item:'Item',amt:'Amount',date:'Date',st:'Status',at:'Transaction via',ver:'Verified',thx:'Thank you!',s:['Success','Processing','Pending','Failed'],q:['Fast, trusted, and super reliable. Will buy again!','Lightning-quick delivery and friendly service. Highly recommended!','Safe deal, fair price, zero regrets.','Smooth from start to finish. Easily five stars!']},
+zh:{lc:'zh-CN',title:'客户好评',item:'商品',amt:'金额',date:'日期',st:'状态',at:'交易平台',ver:'已验证',thx:'谢谢惠顾！',s:['成功','处理中','待处理','失败'],q:['速度快，值得信赖，下次还会再来！','服务周到，到账超快，强烈推荐！','交易安全，价格实惠，毫无遗憾。','全程顺畅，五星好评！']},
+ms:{lc:'ms-MY',title:'TESTIMONI',item:'Barang',amt:'Jumlah',date:'Tarikh',st:'Status',at:'Transaksi melalui',ver:'Disahkan',thx:'Terima kasih!',s:['Berjaya','Diproses','Belum selesai','Gagal'],q:['Pantas, amanah dan boleh dipercayai. Memang repeat order!','Servis mesra, proses laju. Sangat disyorkan!','Transaksi selamat, harga berpatutan. Tak menyesal!','Terbaik! Semuanya lancar dari mula sampai habis.']},
+ja:{lc:'ja-JP',title:'お客様の声',item:'商品',amt:'金額',date:'日付',st:'ステータス',at:'取引先',ver:'確認済み',thx:'ありがとう！',s:['成功','処理中','保留中','失敗'],q:['迅速で信頼できる対応。また利用します！','丁寧で早い、本当におすすめです！','安心の取引、価格も良心的で大満足。','最初から最後までスムーズ。星5つです！']},
+ko:{lc:'ko-KR',title:'고객 후기',item:'상품',amt:'금액',date:'날짜',st:'상태',at:'거래 채널',ver:'인증됨',thx:'감사합니다!',s:['성공','처리 중','대기 중','실패'],q:['빠르고 믿을 수 있어요. 또 이용할게요!','친절하고 처리도 번개 같아요. 강력 추천!','안전한 거래, 합리적인 가격. 후회 없어요!','처음부터 끝까지 매끄러워요. 별 다섯 개!']},
+es:{lc:'es-ES',title:'TESTIMONIO',item:'Artículo',amt:'Monto',date:'Fecha',st:'Estado',at:'Transacción en',ver:'Verificado',thx:'¡Gracias!',s:['Éxito','Procesando','Pendiente','Fallido'],q:['Rápido, confiable y seguro. ¡Volveré a comprar!','Entrega veloz y trato amable. ¡Muy recomendado!','Trato seguro y buen precio. ¡Cero arrepentimientos!','Todo fluyó perfecto de principio a fin. ¡Cinco estrellas!']}};
+const S={photo:'',trx:'TRX-'+Math.random().toString(36).slice(2,8).toUpperCase(),plat:{wa:true,tg:false}};
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
+const ICON={wa:$('.pl.wa svg.ic').outerHTML,tg:$('.pl.tg svg.ic').outerHTML};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#tanggal').value=new Date().toISOString().slice(0,10);
+
+$$('.th').forEach(b=>b.onclick=()=>{$$('.th').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.body.dataset.theme=b.dataset.t;const cu=b.dataset.t==='custom';$('#cpanel').classList.toggle('hide',!cu);cu?applyCustom():clearCustom()});
+const FONTS=['Outfit','Righteous','Audiowide','Orbitron','Bangers','Pacifico','Lobster','Playfair Display','Anton','Fredoka','Permanent Marker','Caveat','VT323','Press Start 2P','JetBrains Mono','Comic Neue'];
+[['#c_f','Outfit'],['#c_h','Righteous']].forEach(([id,df])=>{$(id).innerHTML=FONTS.map(f=>`<option ${f==df?'selected':''} style="font-family:'${f}'">${f}</option>`).join('')});
+const CU={bgimg:'',cimg:''};
+const CV=['--bg','--panel','--ink','--acc','--acc2','--bd','--r','--sh','--f','--h','--field','--btn','--btnc','--ov','--bgimg','--cimg'];
+function applyCustom(){
+  const g=id=>$(id).value,s=document.body.style,bdc=g('#c_bdc'),a1=g('#c_a1'),a2=g('#c_a2');
+  const sh={soft:'0 18px 50px rgba(0,0,0,.45)',hard:'7px 7px 0 '+bdc,neon:`0 0 28px ${a1}, 0 0 8px ${a1}`,none:'none'}[g('#c_sh')];
+  const n=parseInt(a1.slice(1),16),lum=(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255;
+  const m={'--bg':g('#c_bg'),'--panel':g('#c_panel'),'--ink':g('#c_ink'),'--acc':a1,'--acc2':a2,'--bd':g('#c_bw')+'px solid '+bdc,'--r':g('#c_r')+'px','--sh':sh,'--f':`'${g('#c_f')}',sans-serif`,'--h':`'${g('#c_h')}',sans-serif`,'--field':'rgba(127,127,127,.22)','--btn':`linear-gradient(135deg,${a1},${a2})`,'--btnc':lum>.6?'#000':'#fff','--ov':CU.cimg?g('#c_ov')/100:0,'--bgimg':CU.bgimg?`url("${CU.bgimg}")`:'none','--cimg':CU.cimg?`url("${CU.cimg}")`:'none'};
+  for(const k in m)s.setProperty(k,m[k]);
+}
+function clearCustom(){CV.forEach(k=>document.body.style.removeProperty(k))}
+$$('#cpanel input,#cpanel select').forEach(e=>e.addEventListener('input',applyCustom));
+[['bg','bgimg'],['ci','cimg']].forEach(([k,key])=>{
+  $('#b_'+k).onclick=()=>$('#f_'+k).click();
+  $('#f_'+k).onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{CU[key]=r.result;applyCustom()};r.readAsDataURL(f)};
+  $('#x_'+k).onclick=()=>{CU[key]='';$('#f_'+k).value='';applyCustom()};
+});
+$('#pick').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.photo=r.result;$('#ph').innerHTML='<img alt="foto" src="'+S.photo+'">'};r.readAsDataURL(f)};
+$$('.pl').forEach(b=>b.onclick=()=>{const p=b.dataset.p;S.plat[p]=!S.plat[p];b.classList.toggle('on',S.plat[p])});
+
+function rp(v){const c=v.replace(/^\s*rp\.?\s*/i,'').trim();if(/^[\d.,\s]+$/.test(c)&&c){const n=c.replace(/[.,\s]/g,'');return 'Rp '+Number(n).toLocaleString('id-ID')}return v}
+const STT={ok:['check','Sukses'],pr:['hourglass','Diproses'],pd:['clock','Pending'],fl:['x','Gagal']};
+
+const NX={id:'Next Order',en:'Next Order',zh:'再次下单',ms:'Next Order',ja:'次回のご注文',ko:'다음 주문',es:'Próximo pedido'};
+function fit(){
+  const b=$('.cbody'),s=$('.shot');if(!b||!s||$('#result').classList.contains('hide'))return;
+  const w=Math.floor(Math.min(b.clientHeight*9/16,b.clientWidth*.5));
+  Object.assign(s.style,{flex:'none',alignSelf:'center',minWidth:'0',maxWidth:'none',width:w+'px',height:Math.round(w*16/9)+'px'});
+}
+addEventListener('resize',fit);
+function nxHTML(k){
+  const r=[['wa','#cwa'],['tg','#ctg'],['globe','#cweb']].map(([i,id])=>{const t=$(id).value.trim();return t?`<div class="nr">${ic(i)}<span>${esc(t)}</span></div>`:''}).join('');
+  return r?`<div class="nx"><div class="nt">${ic('cart')} ${NX[k]}</div>${r}</div>`:'';
+}
+$('#go').onclick=()=>{
+  const st=$('#status').value, d=$('#tanggal').value, T=L[$('#lang').value], si=['ok','pr','pd','fl'].indexOf(st), rt=+$('#rate').value, by=$('#buyer').value.trim(), qv=$('#quote').value.trim()||T.q[Math.floor(Math.random()*T.q.length)];
+  const tgl=d?new Date(d+'T00:00:00').toLocaleDateString(T.lc,{day:'numeric',month:'long',year:'numeric'}):'-';
+  const v=id=>$(id).value.trim();
+  const plat=['wa','tg'].map(p=>`<div class="pc ${p} ${S.plat[p]?'on':''}">${ICON[p]}<span>${p=='wa'?'WhatsApp':'Telegram'}</span><span class="chk">${S.plat[p]?CK:''}</span></div>`).join('');
+  $('#card').innerHTML=`<div class="glow g1"></div><div class="glow g2"></div>
+  <div class="chead"><span class="ttl">${esc((()=>{const j=v('#judul');return !j||Object.values(L).some(x=>x.title===j)?T.title:j})())}</span>${v('#toko')?`<span class="sub">${ic('store')} ${esc(v('#toko'))}</span>`:''}</div>
+  <div class="cbody">
+    <div class="shot">${S.photo?`<img alt="bukti" src="${S.photo}">`:ic('image')}</div>
+    <div class="info">
+      <div class="row"><small>${ic('bag')} ${T.item} :</small><b>${esc(v('#barang')||'-')}</b></div>
+      <div class="row"><small>${ic('dollar')} ${T.amt} :</small><b>${esc(rp(v('#nominal'))||'-')}</b></div>
+      <div class="row"><small>${ic('cal')} ${T.date} :</small><b>${esc(tgl)}</b></div>
+      <div class="row"><small>${ic('chart')} ${T.st} :</small><span class="stt s-${st}">${ic(STT[st][0])} ${T.s[si]}</span></div>
+      <div class="pcs"><small>${ic('pin')} ${T.at}</small>${plat}</div>
+    </div>
+  </div>
+  <div class="qt">${ic('quote')}<p>${esc(qv)}</p><div class="by"><span>${by?ic('user')+' '+esc(by):''}</span><span class="stars">${ic('star').repeat(rt)}<span style="opacity:.3;display:inline-flex">${ic('star').repeat(5-rt)}</span></span></div></div>
+  ${nxHTML($('#lang').value)}
+  <div class="cfoot"><span>${ic('shield')} ${T.ver}</span><span>${ic('hash')} ${S.trx}</span><span>${ic('heart')} ${T.thx}</span></div>`;
+  $('#editor').classList.add('hide');$('#result').classList.remove('hide');window.scrollTo(0,0);fit();
+};
+$('#back').onclick=()=>{$('#result').classList.add('hide');$('#editor').classList.remove('hide');window.scrollTo(0,0)};
+$('#save').onclick=async()=>{
+  const b=$('#save');
+  try{
+    if(!window.html2canvas)throw 0;
+    b.innerHTML=ic('clock')+' Memproses...';
+    const c=await html2canvas($('#card'),{backgroundColor:null,scale:3,useCORS:true});
+    const a=document.createElement('a');a.download='testimoni.png';a.href=c.toDataURL('image/png');
+    document.body.appendChild(a);a.click();a.remove();
+  }catch(e){b.textContent='Screenshot manual aja ya!';setTimeout(()=>b.innerHTML=SV,2500);return}
+  b.innerHTML=SV;
+};
+</script>
+</body>
+</html>
